@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* Root CSS Variables */
+:root {
+  /* Core Colors - Monochrome Palette */
+  --background: #FFFFFF;
+  --foreground: #0A0A0A;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0A;
+
+  /* Primary - Pure Black */
+  --primary: #0A0A0A;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary - Light Gray */
+  --secondary: #F5F5F5;
+  --secondary-foreground: #0A0A0A;
+
+  /* Muted - Mid Gray */
+  --muted: #F5F5F5;
+  --muted-foreground: #737373;
+
+  /* Accent - Pure Black */
+  --accent: #0A0A0A;
+  --accent-foreground: #FFFFFF;
+
+  /* Borders - Subtle Gray */
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #0A0A0A;
+
+  /* Radius */
+  --radius: 1rem;
+}
+
+/* Tailwind Theme Configuration */
+@theme {
+  /* Font Family */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Courier New", monospace;
+
+  /* Colors - Map to root variables */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Border Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-112: 28rem;
+  --spacing-128: 32rem;
+
+  /* Max Width */
+  --max-w-8xl: 88rem;
+  --max-w-9xl: 96rem;
+
+  /* Font Sizes with Line Heights */
+  --font-size-xs: 0.75rem;
+  --font-size-xs--line-height: 1.5;
+  --font-size-xs--letter-spacing: -0.01em;
+
+  --font-size-sm: 0.875rem;
+  --font-size-sm--line-height: 1.5;
+  --font-size-sm--letter-spacing: -0.01em;
+
+  --font-size-base: 1rem;
+  --font-size-base--line-height: 1.6;
+  --font-size-base--letter-spacing: -0.01em;
+
+  --font-size-lg: 1.125rem;
+  --font-size-lg--line-height: 1.6;
+  --font-size-lg--letter-spacing: -0.01em;
+
+  --font-size-xl: 1.25rem;
+  --font-size-xl--line-height: 1.4;
+  --font-size-xl--letter-spacing: -0.015em;
+
+  --font-size-2xl: 1.5rem;
+  --font-size-2xl--line-height: 1.3;
+  --font-size-2xl--letter-spacing: -0.02em;
+
+  --font-size-3xl: 1.875rem;
+  --font-size-3xl--line-height: 1.25;
+  --font-size-3xl--letter-spacing: -0.025em;
+
+  --font-size-4xl: 2.25rem;
+  --font-size-4xl--line-height: 1.2;
+  --font-size-4xl--letter-spacing: -0.03em;
+
+  --font-size-5xl: 3rem;
+  --font-size-5xl--line-height: 1.1;
+  --font-size-5xl--letter-spacing: -0.035em;
+
+  --font-size-6xl: 3.75rem;
+  --font-size-6xl--line-height: 1.05;
+  --font-size-6xl--letter-spacing: -0.04em;
+
+  --font-size-7xl: 4.5rem;
+  --font-size-7xl--line-height: 1;
+  --font-size-7xl--letter-spacing: -0.045em;
+
+  --font-size-8xl: 6rem;
+  --font-size-8xl--line-height: 0.95;
+  --font-size-8xl--letter-spacing: -0.05em;
+
+  /* Letter Spacing */
+  --letter-spacing-tightest: -0.05em;
+  --letter-spacing-tighter: -0.025em;
+  --letter-spacing-tight: -0.015em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* Backdrop Blur */
+  --backdrop-blur-xs: 2px;
+  --backdrop-blur-sm: 4px;
+  --backdrop-blur-md: 8px;
+  --backdrop-blur-lg: 12px;
+  --backdrop-blur-xl: 16px;
+  --backdrop-blur-2xl: 24px;
+  --backdrop-blur-3xl: 40px;
+}
+
+/* Keyframes (Outside @theme) */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base Styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom Scrollbar - Monochrome */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D4;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A3A3A3;
+}
+
+/* Selection */
+::selection {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+}
+
+/* Focus Rings */
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea,
+select {
+  font-family: inherit;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Animation Classes */
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.5s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Utilities */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}

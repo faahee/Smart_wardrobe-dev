@@ -1,0 +1,37 @@
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables (SENSITIVE - Set as Secrets in HF Space)
+.env
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Local Data & Uploads
+data/
+temp_uploads/
+cutouts/
+*.json
+!requirements.txt
+!package.json
+
+# IDEs
+.vscode/
+.idea/
+
+# YOLO/ML logs
+runs/
+
+# Large Model weights (Optional: keep if you want them in the repo)
+# yolov8n.pt
+
+# Miscellaneous
+*.jpg
+*.jpeg
+*.png
+!Shirt.jpg  # Keep if you want a sample, otherwise remove this line
+.DS_Store
